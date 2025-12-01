@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fly To Home — Gulf Flight Specialist</title>
+  <meta name="description" content="Fly To Home - Gulf flight specialist. Instant booking for Riyadh, Jeddah, Kuwait, Sharjah. Lowest fares and 24x7 support." />
+  <link rel="icon" href="favicon.png" />
+  <style>
+    :root{
+      --brand:#0b3b5a;
+      --accent:#ff9b1a;
+      --muted:#6b7a86;
+      --card:#ffffff;
+      --radius:12px;
+      --maxw:1100px;
+      --gap:18px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f6fb;color:var(--brand);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    header{background:var(--brand);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;align-items:center;gap:12px;font-weight:700}
+    .logo img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:#fff;font-size:14px}
+    .hero{background:linear-gradient(135deg,#0b5394,#2f7fb3);color:#fff;padding:44px 18px;text-align:center}
+    .hero h1{margin:0;font-size:26px}
+    .hero p{margin:10px 0 18px;color:rgba(255,255,255,0.92)}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;display:inline-block}
+    .container{max-width:var(--maxw);margin:28px auto;padding:0 16px}
+    .grid{display:grid;gap:var(--gap)}
+    .routes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(12,25,44,0.06)}
+    .card h3{margin:0 0 6px;font-size:18px;color:var(--brand)}
+    .small{font-size:13px;color:var(--muted)}
+    .contact{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    form input, form textarea, form select{width:100%;padding:10px;border-radius:8px;border:1px solid #e5e9ef;margin-bottom:10px;font-size:14px}
+    form button{background:var(--brand);color:#fff;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+    footer{background:var(--brand);color:#fff;padding:18px;text-align:center;margin-top:30px}
+    .muted{color:var(--muted)}
+    .whatsapp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:10px 14px;border-radius:999px;font-weight:700}
+    .meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    /* responsive */
+    @media (max-width:880px){
+      .contact{grid-template-columns:1fr}
+      nav{display:none}
+      .hero{padding:36px 14px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <img src="logo.png" alt="Fly To Home" />
+    <div>
+      <div style="font-size:16px">Fly To Home</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.85)">Gulf Flight Specialist</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a href="#routes">Routes</a>
+    <a href="#quote">Get Quote</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <h1>Your Journey, Our Responsibility</h1>
+    <p>Instant booking for Riyadh, Jeddah, Kuwait, Sharjah and other Gulf routes. Lowest fares and reliable service from Jaunpur.</p>
+    <a class="btn" href="https://wa.me/918423689088?text=Assalamualaikum%2C%20I%20need%20a%20flight%20quotation" target="_blank">WhatsApp for Fare</a>
+  </div>
+</section>
+
+<main class="container">
+  <!-- Popular routes -->
+  <section id="routes" class="grid routes" style="margin-bottom:22px">
+    <div class="card">
+      <h3>Sharjah → Varanasi</h3>
+      <div class="small">Air India Express, Non-stop</div>
+      <div style="margin-top:10px;font-weight:700">Starting ₹19,000 (Indicative)</div>
+    </div>
+    <div class="card">
+      <h3>Kuwait → Lucknow (Return)</h3>
+      <div class="small">Akasa / Multiple options</div>
+      <div style="margin-top:10px;font-weight:700">Starting ₹33,500</div>
+    </div>
+    <div class="card">
+      <h3>Riyadh → Varanasi</h3>
+      <div class="small">Akasa / Air India via BOM</div>
+      <div style="margin-top:10px;font-weight:700">Starting ₹20,000</div>
+    </div>
+    <div class="card">
+      <h3>Sharjah → Delhi</h3>
+      <div class="small">Air India Express</div>
+      <div style="margin-top:10px;font-weight:700">Starting ₹19,300</div>
+    </div>
+  </section>
+
+  <!-- Quote / booking form -->
+  <section id="quote" class="card" style="margin-bottom:22px">
+    <h3 style="margin-bottom:6px">Get Instant Quotation</h3>
+    <div class="small" style="margin-bottom:12px">Fill details and we will share 2–3 best fares on WhatsApp.</div>
+
+    <div class="contact">
+      <div>
+        <form id="quoteForm" onsubmit="sendQuote(event)">
+          <input type="text" id="name" placeholder="Full name" required />
+          <input type="text" id="fromCity" placeholder="From city (eg. Jeddah)" required />
+          <input type="text" id="toCity" placeholder="To city (eg. Lucknow)" required />
+          <input type="date" id="travelDate" required />
+          <input type="number" id="pax" placeholder="No. of passengers" min="1" value="1" required />
+          <select id="baggage">
+            <option value="30+7">30kg check-in + 7kg cabin</option>
+            <option value="23+7">23kg check-in + 7kg cabin</option>
+            <option value="35+7">35kg check-in + 7kg cabin</option>
+          </select>
+          <textarea id="notes" placeholder="Any request (airline, layover preference...)"></textarea>
+          <button type="submit">Request Quote</button>
+        </form>
+      </div>
+
+      <aside>
+        <div class="card">
+          <strong>Quick Contact</strong>
+          <div style="margin-top:10px" class="meta">
+            <a class="whatsapp" href="https://wa.me/918423689088?text=Hello%20Fly%20To%20Home%2C%20I%20need%20a%20quotation" target="_blank">💬 WhatsApp</a>
+            <a href="mailto:flytohomeofficial@gmail.com" style="padding:10px;border-radius:8px;background:#eef5ff;color:var(--brand)">✉️ Email</a>
+          </div>
+          <div style="margin-top:12px" class="small muted">Office: Malhani, Jaunpur, Uttar Pradesh</div>
+        </div>
+
+        <div style="margin-top:12px" class="card">
+          <strong>Why Book With Us?</strong>
+          <ul style="padding-left:18px;margin:10px 0 0;color:var(--muted)">
+            <li>Registered UDYAM business</li>
+            <li>Trusted Gulf flight specialist</li>
+            <li>Transparent pricing with screenshots</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="card" style="margin-bottom:22px">
+    <h3>Recent Reviews</h3>
+    <div style="display:flex;gap:12px;overflow:auto;padding-top:10px">
+      <div style="min-width:220px" class="card">
+        <strong>Ahmed K.</strong>
+        <div class="small muted">“Fast booking and good fare. Recommended.”</div>
+      </div>
+      <div style="min-width:220px" class="card">
+        <strong>Sana R.</strong>
+        <div class="small muted">“Saved ₹2000 compared to app fare. Great support.”</div>
+      </div>
+      <div style="min-width:220px" class="card">
+        <strong>Rizwan A.</strong>
+        <div class="small muted">“Trusted agency – smooth experience.”</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="card" id="contact" style="margin-bottom:22px">
+    <h3>Contact & Office</h3>
+    <div class="small muted">FLY TO HOME — UDYAM Registered</div>
+    <div style="margin-top:10px">
+      <strong>Owner:</strong> Mujeeb ur Rehman<br />
+      <strong>Phone / WhatsApp:</strong> <a href="https://wa.me/918423689088">+91 84236 89088</a><br />
+      <strong>Email:</strong> <a href="mailto:flytohomeofficial@gmail.com">flytohomeofficial@gmail.com</a><br />
+      <strong>Address:</strong> 79, Madina Manzil, Malhani, Padav, Sadar, Jaunpur, UP – 222001
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> FLY TO HOME • All rights reserved • UDYAM-UP-38-0053257
+</footer>
+
+<script>
+  // small script to handle form -> opens WhatsApp prefilled message
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function sendQuote(e){
+    e.preventDefault();
+    var name = encodeURIComponent(document.getElementById('name').value.trim());
+    var from = encodeURIComponent(document.getElementById('fromCity').value.trim());
+    var to = encodeURIComponent(document.getElementById('toCity').value.trim());
+    var date = encodeURIComponent(document.getElementById('travelDate').value);
+    var pax = encodeURIComponent(document.getElementById('pax').value);
+    var bag = encodeURIComponent(document.getElementById('baggage').value);
+    var notes = encodeURIComponent(document.getElementById('notes').value.trim());
+    var message = 'Assalamu Alaikum%0A%0AName: '+name+'%0ARoute: '+from+' → '+to+'%0ATravel Date: '+date+'%0APax: '+pax+'%0ABaggage: '+bag+'%0ARequests: '+notes+'%0A%0APlease share best fare.';
+    var wa = 'https://wa.me/918423689088?text=' + message;
+    window.open(wa,'_blank');
+  }
+</script>
+
+</body>
+</html>
